@@ -1,0 +1,15 @@
+{
+  "name": "mts-distributed-benchmarks",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reproducible benchmark workloads, methodology, and audited competitive comparisons for MTS Distributed.",
+  "scripts": {
+    "bench": "node scripts/run_benchmarks.mjs",
+    "bench:quick": "node scripts/run_benchmarks.mjs --quick",
+    "bench:full": "node scripts/run_benchmarks.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.16.0"
+  }
+}

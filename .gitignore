@@ -1,0 +1,4 @@
+node_modules/
+results/*/raw-measurements.json
+.env
+.DS_Store

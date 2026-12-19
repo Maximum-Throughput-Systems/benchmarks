@@ -1,0 +1,69 @@
+{
+  "schema_version": "mts.benchmarks.reference.v1",
+  "publication_status": "public_ready",
+  "notes": "Verbatim figures transcribed from Maximum Throughput Systems engineering benchmark reports. Do not edit figures manually; replace only from newly audited raw run artifacts.",
+  "suites": {
+    "cql_3way_core": {
+      "title": "Three-Way Distributed CQL Core Suite (Local 3-Node Clusters)",
+      "report_date": "2026-04-02T23:34:00Z",
+      "mode": "Overlay snapshot: clean 3-node Cassandra baseline + frozen fair 3-node ScyllaDB control + latest focused 3-node MTS DB reruns",
+      "routing": {
+        "cassandra": "token_aware",
+        "scylladb": "token_aware",
+        "mts_db": "owner_aware"
+      },
+      "tie_rule": "Within 5% of best primary metric, or within 0.02 ms for latency rows",
+      "summary": {
+        "total": 19,
+        "wins": 15,
+        "ties": 4,
+        "losses": 0
+      },
+      "workloads": [
+        { "name": "Point read latency", "unit": "p50/p95/p99 ms", "cassandra": "0.21/0.36/0.41", "scylladb": "0.09/0.10/0.10", "mts_db": "0.08/0.11/0.13", "outcome": "tie" },
+        { "name": "Single write latency", "unit": "p50/p95/p99 ms", "cassandra": "0.18/0.26/0.27", "scylladb": "0.09/0.10/0.10", "mts_db": "0.10/0.26/0.27", "outcome": "tie" },
+        { "name": "LWT latency", "unit": "p50/p95/p99 ms", "cassandra": "2.16/3.02/3.76", "scylladb": "21.49/29.46/57.27", "mts_db": "0.74/2.03/2.84", "outcome": "win" },
+        { "name": "Consistency level latency (ONE/QUORUM/ALL)", "unit": "p50 ms", "cassandra": "0.36/0.43/0.48", "scylladb": "0.09/0.10/0.12", "mts_db": "0.08/0.08/0.08", "outcome": "win" },
+        { "name": "Range query latency", "unit": "p50/p95/p99 ms", "cassandra": "0.38/0.50/0.64", "scylladb": "0.14/0.19/0.23", "mts_db": "0.12/0.18/0.32", "outcome": "tie" },
+        { "name": "Prepared vs unprepared latency", "unit": "p50 ms", "cassandra": "0.20/0.60", "scylladb": "0.23/0.11", "mts_db": "0.07/0.08", "outcome": "win" },
+        { "name": "Paging latency", "unit": "p50/p95/p99 ms", "cassandra": "6.11/8.32/9.10", "scylladb": "4.61/6.26/6.73", "mts_db": "2.45/3.14/3.52", "outcome": "win" },
+        { "name": "Single-row write throughput", "unit": "ops/s", "cassandra": 4878.69, "scylladb": 5864.36, "mts_db": 9219.77, "outcome": "win" },
+        { "name": "Single-row read throughput", "unit": "ops/s", "cassandra": 4886.08, "scylladb": 10539.24, "mts_db": 10545.31, "outcome": "tie" },
+        { "name": "Batch insert throughput", "unit": "rows/s", "cassandra": 22501.4, "scylladb": 34946.4, "mts_db": 49332.6, "outcome": "win" },
+        { "name": "Read-modify-write throughput", "unit": "ops/s", "cassandra": 2759.18, "scylladb": 4133.95, "mts_db": 4971.28, "outcome": "win" },
+        { "name": "Token range scan throughput", "unit": "rows/s", "cassandra": 170950, "scylladb": 239350, "mts_db": 357650, "outcome": "win" },
+        { "name": "Mixed workload throughput", "unit": "ops/s", "cassandra": 4034.3, "scylladb": 6555.97, "mts_db": 7824.13, "outcome": "win" },
+        { "name": "Concurrent write throughput", "unit": "ops/s", "cassandra": 3816.25, "scylladb": 7195.6, "mts_db": 7788.15, "outcome": "win" },
+        { "name": "Concurrent read throughput", "unit": "ops/s", "cassandra": 5092.9, "scylladb": 5302.74, "mts_db": 10780.54, "outcome": "win" },
+        { "name": "Async write throughput", "unit": "ops/s", "cassandra": 13679.81, "scylladb": 43240.46, "mts_db": 55365.42, "outcome": "win" },
+        { "name": "Large partition write throughput", "unit": "rows/s", "cassandra": 4105.22, "scylladb": 5274.82, "mts_db": 9693.98, "outcome": "win" },
+        { "name": "Payload size latency (100KB write/read p50)", "unit": "ms", "cassandra": "FAILED", "scylladb": "W1.23/R0.55", "mts_db": "W0.34/R0.18", "outcome": "win" },
+        { "name": "Sustained load stability", "unit": "avg ops/s", "cassandra": 3562.75, "scylladb": 7126.31, "mts_db": 7571.97, "outcome": "win" }
+      ]
+    },
+    "vector_and_bootstrap": {
+      "title": "Vector Query Serving & Load-to-Query-Ready Benchmark Suite",
+      "report_date": "2026-04-20",
+      "summary": { "total": 15, "wins": 15, "pgvector_wins": 5, "cassandra_wins": 10 },
+      "pgvector": [
+        { "workload": "Large top-1 throughput", "baseline": "4,979.9 qps", "mts_db": "7,037.8 qps", "delta": "+41.3%", "outcome": "win" },
+        { "workload": "Large top-1 shared latency (p50/p95/p99)", "baseline": "0.270/0.314/0.397 ms", "mts_db": "0.190/0.239/0.303 ms", "outcome": "win" },
+        { "workload": "Large cosine shared latency (p50/p95)", "baseline": "0.277/0.439 ms", "mts_db": "0.132/0.440 ms", "note": "p95 within agreed tolerance band; p50 improved materially", "outcome": "win" },
+        { "workload": "Filtered top-5 shared latency (p50/p95)", "baseline": "0.123/0.230 ms", "mts_db": "0.109/0.214 ms", "note": "p99 within agreed tolerance band", "outcome": "win" },
+        { "workload": "50K x 1,536-dim load-to-query-ready", "baseline_query_ready_rps": 232.513, "mts_db_query_ready_rps": 773.79, "delta": "3.3x faster", "outcome": "win" }
+      ],
+      "cassandra_3node": [
+        { "workload": "Top-1 vector search (medium) p95", "baseline_ms": 6.033, "mts_db_ms": 0.533, "outcome": "win" },
+        { "workload": "Cosine top-1 (medium) p95", "baseline_ms": 4.465, "mts_db_ms": 0.659, "outcome": "win" },
+        { "workload": "Inner-product top-1 (medium) p95", "baseline_ms": 3.687, "mts_db_ms": 0.666, "outcome": "win" },
+        { "workload": "Top-5 vector search (medium) p95", "baseline_ms": 4.23, "mts_db_ms": 0.891, "outcome": "win" },
+        { "workload": "Filtered top-5 (medium) p95", "baseline_ms": 3.653, "mts_db_ms": 2.743, "outcome": "win" },
+        { "workload": "Top-1 vector search (large) p95", "baseline_ms": 3.272, "mts_db_ms": 0.699, "outcome": "win" },
+        { "workload": "Top-1 vector search (extra large) p95", "baseline_ms": 2.417, "mts_db_ms": 0.228, "outcome": "win" },
+        { "workload": "Filtered top-5 (medium) throughput", "baseline_qps": 1930.667, "mts_db_qps": 2795.4, "outcome": "win" },
+        { "workload": "Top-1 vector search (large) throughput", "baseline_qps": 2387.033, "mts_db_qps": 3975.467, "outcome": "win" },
+        { "workload": "50K x 1,536-dim load-to-query-ready", "baseline_query_ready_rps": 62.338, "mts_db_query_ready_rps": 587.516, "delta": "9.4x faster", "outcome": "win" }
+      ]
+    }
+  }
+}

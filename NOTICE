@@ -1,0 +1,10 @@
+PROPRIETARY RUNTIME NOTICE
+
+The MIT License in LICENSE applies strictly to the benchmark harness scripts,
+methodology documents, schemas, and reference summaries contained in this
+repository.
+
+Nothing in this repository grants any license or redistribution right to
+MTS Distributed, MTS Embedded, or Companion MTS DB OLAP runtime software or
+container images, which remain proprietary software owned by Maximum Throughput
+Systems, Inc.
